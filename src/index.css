@@ -1,0 +1,130 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 168 30% 10%;
+    --foreground: 160 20% 95%;
+
+    --card: 168 25% 13%;
+    --card-foreground: 160 20% 95%;
+
+    --popover: 168 25% 13%;
+    --popover-foreground: 160 20% 95%;
+
+    --primary: 174 65% 40%;
+    --primary-foreground: 168 30% 8%;
+
+    --secondary: 168 20% 17%;
+    --secondary-foreground: 160 20% 90%;
+
+    --muted: 168 15% 15%;
+    --muted-foreground: 160 10% 55%;
+
+    --accent: 158 40% 55%;
+    --accent-foreground: 168 30% 8%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 160 40% 98%;
+
+    --border: 168 20% 18%;
+    --input: 168 20% 18%;
+    --ring: 174 65% 40%;
+
+    --radius: 0.75rem;
+
+    --font-heading: 'Playfair Display', Georgia, serif;
+    --font-body: 'Inter', sans-serif;
+
+    --gradient-accent: linear-gradient(135deg, hsl(174, 65%, 40%), hsl(174, 55%, 30%));
+    --gradient-gold: linear-gradient(135deg, hsl(158, 40%, 55%), hsl(168, 45%, 42%));
+    --gradient-card: linear-gradient(180deg, hsl(168, 25%, 15%), hsl(168, 25%, 11%));
+    --shadow-glow: 0 0 40px -10px hsl(174 65% 40% / 0.35);
+    --shadow-gold: 0 0 30px -8px hsl(158 40% 55% / 0.25);
+    --shadow-card: 0 4px 24px -4px hsl(0 0% 0% / 0.4);
+
+    --glass-bg: hsla(168, 25%, 14%, 0.85);
+    --glass-border: hsla(160, 20%, 95%, 0.08);
+
+    --sidebar-background: 168 25% 13%;
+    --sidebar-foreground: 160 20% 95%;
+    --sidebar-primary: 174 65% 40%;
+    --sidebar-primary-foreground: 168 30% 8%;
+    --sidebar-accent: 168 20% 17%;
+    --sidebar-accent-foreground: 160 20% 90%;
+    --sidebar-border: 168 20% 18%;
+    --sidebar-ring: 174 65% 40%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-gold {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-gradient-accent {
+    background: var(--gradient-accent);
+  }
+
+  .bg-gradient-gold {
+    background: var(--gradient-gold);
+  }
+
+  .bg-gradient-card {
+    background: var(--gradient-card);
+  }
+
+  .bg-glass {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .shadow-gold {
+    box-shadow: var(--shadow-gold);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
